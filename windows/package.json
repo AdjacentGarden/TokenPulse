@@ -1,0 +1,83 @@
+{
+  "name": "tokenpulse-windows",
+  "version": "1.1.0",
+  "description": "TokenPulse for Windows — Windows 10/11 System Tray AI Token & Plan Quota Monitor",
+  "type": "module",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "web": "node src/server.js",
+    "cli": "node src/cli.js",
+    "test": "node --test test/core.test.js",
+    "dist:win": "electron-builder --win nsis portable --x64",
+    "dist:win:all": "electron-builder --win nsis portable --x64 --arm64"
+  },
+  "keywords": [
+    "ai",
+    "token",
+    "quota",
+    "tray",
+    "windows",
+    "antigravity",
+    "codex",
+    "claude",
+    "trae"
+  ],
+  "author": "TokenPulse",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.tokenpulse.tray",
+    "productName": "TokenPulse",
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "build/icon.ico",
+        "to": "icon.ico"
+      },
+      {
+        "from": "build/icon.png",
+        "to": "icon.png"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "TokenPulse",
+      "runAfterFinish": true,
+      "artifactName": "${productName}-${version}-${arch}-Setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}-${arch}-Portable.${ext}"
+    }
+  }
+}

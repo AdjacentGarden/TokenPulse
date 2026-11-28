@@ -1,0 +1,9 @@
+# macOS SwiftPM & local app bundle outputs
+/.build/
+/build/
+.DS_Store
+
+# Windows build & dependency outputs (NOTE: windows/build/icon.ico MUST stay tracked!)
+windows/node_modules/
+windows/dist/
+windows/*.log
